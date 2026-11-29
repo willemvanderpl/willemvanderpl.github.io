@@ -1,41 +1,54 @@
 /* ==========================================================================
-   Theme Variables
-   Easy to tweak colors and radii from one place.
+   Dark-First Cockpit Theme Variables
+   Shared palette with Route-Weer Planner (/reis_weer_app/)
    ========================================================================== */
-:root {
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --border: #e2e8f0;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --tag-bg: #eff6ff;
-  --tag-text: #1d4ed8;
-  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
-  --shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.1);
-  --radius: 14px;
+:root,
+[data-theme="dark"] {
+  --bg: #070b14;
+  --surface: rgba(15, 23, 42, 0.72);
+  --surface-hover: rgba(20, 31, 56, 0.88);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-hover: rgba(56, 189, 248, 0.55);
+  --accent: #38bdf8;
+  --accent-strong: #2563eb;
+  --accent-glow: rgba(56, 189, 248, 0.22);
+  --tag-bg: rgba(56, 189, 248, 0.12);
+  --tag-text: #7dd3fc;
+  --icon-bg: rgba(56, 189, 248, 0.12);
+  --icon-border: rgba(56, 189, 248, 0.28);
+  --grid-dot: rgba(148, 163, 184, 0.14);
+  --hero-glow: radial-gradient(60% 50% at 50% 0%, rgba(56, 189, 248, 0.18), rgba(37, 99, 235, 0.08) 45%, transparent 75%);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 18px 44px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(56, 189, 248, 0.25);
+  --radius: 18px;
 }
 
-/* Automatically adapt to the visitor's OS dark mode preference */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b1120;
-    --surface: #111827;
-    --text: #f1f5f9;
-    --text-muted: #94a3b8;
-    --border: #1e293b;
-    --accent: #3b82f6;
-    --accent-hover: #60a5fa;
-    --tag-bg: rgba(59, 130, 246, 0.15);
-    --tag-text: #93c5fd;
-    --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-    --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.45);
-  }
+[data-theme="light"] {
+  --bg: #f4f7fb;
+  --surface: rgba(255, 255, 255, 0.85);
+  --surface-hover: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: rgba(15, 23, 42, 0.1);
+  --border-hover: rgba(37, 99, 235, 0.45);
+  --accent: #0284c7;
+  --accent-strong: #2563eb;
+  --accent-glow: rgba(37, 99, 235, 0.14);
+  --tag-bg: rgba(2, 132, 199, 0.1);
+  --tag-text: #0369a1;
+  --icon-bg: rgba(2, 132, 199, 0.09);
+  --icon-border: rgba(2, 132, 199, 0.22);
+  --grid-dot: rgba(15, 23, 42, 0.08);
+  --hero-glow: radial-gradient(60% 50% at 50% 0%, rgba(56, 189, 248, 0.2), rgba(37, 99, 235, 0.06) 45%, transparent 75%);
+  --shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+  --shadow-hover: 0 16px 36px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(37, 99, 235, 0.2);
+  --radius: 18px;
 }
 
 /* ==========================================================================
-   Base Reset & Layout
+   Base Reset & Backdrop
    ========================================================================== */
 *,
 *::before,
@@ -45,20 +58,43 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Sticky footer layout: keeps footer at the bottom even with just 1 card */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.15) 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.15) 70%, transparent 100%);
+}
+
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--hero-glow);
+}
+
 .page {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
-  max-width: 960px;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 3rem 1.5rem 2rem;
+  padding: 1.75rem 1.5rem 2.25rem;
   display: flex;
   flex-direction: column;
 }
@@ -68,72 +104,199 @@ main {
 }
 
 /* ==========================================================================
-   Header
+   Top Navigation & Theme Toggle
    ========================================================================== */
-.site-header {
-  margin-bottom: 2.5rem;
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 3.5rem;
 }
 
-.eyebrow {
-  margin: 0 0 0.5rem;
-  font-size: 0.875rem;
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.brand-pill:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--border-hover);
+  background: var(--surface-hover);
+  transform: translateY(-1px);
+}
+
+.theme-toggle svg {
+  width: 15px;
+  height: 15px;
   color: var(--accent);
 }
 
+/* Show sun in dark mode (to switch to light), moon in light mode (to switch to dark) */
+[data-theme="dark"] .icon-moon,
+:root .icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .icon-moon {
+  display: block;
+}
+
+/* ==========================================================================
+   Hero Header
+   ========================================================================== */
+.site-header {
+  margin-bottom: 3rem;
+}
+
 .site-header h1 {
-  margin: 0 0 0.75rem;
-  font-size: clamp(1.85rem, 4vw, 2.5rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  margin: 0 0 0.9rem;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.accent-text {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .subtitle {
   margin: 0;
-  max-width: 56ch;
+  max-width: 54ch;
   color: var(--text-muted);
-  font-size: 1.05rem;
+  font-size: 1.08rem;
 }
 
 /* ==========================================================================
-   Responsive Project Grid & Cards
+   Projects Section & Glassmorphic Cards
    ========================================================================== */
+.section-heading {
+  margin-bottom: 1.15rem;
+}
+
+.section-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
 .project-grid {
-  /*
-    auto-fill + minmax(280px, 1fr) keeps a single card from stretching across
-    the entire desktop screen while still filling columns cleanly as you add more.
-  */
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
   gap: 1.5rem;
 }
 
 .card {
-  background-color: var(--surface);
+  position: relative;
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.5rem;
+  padding: 1.65rem;
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
 }
 
 .card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
   box-shadow: var(--shadow-hover);
-  border-color: var(--accent);
 }
 
-.card-top {
-  margin-bottom: 0.75rem;
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--icon-bg);
+  border: 1px solid var(--icon-border);
+  color: var(--accent);
+}
+
+.card-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.card-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
 }
 
 .tag {
-  display: inline-block;
-  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.74rem;
   font-weight: 600;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
@@ -141,41 +304,87 @@ main {
   color: var(--tag-text);
 }
 
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+}
+
+[data-theme="light"] .status-pill {
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.1);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+}
+
 .card-title {
-  margin: 0 0 0.5rem;
-  font-size: 1.25rem;
-  line-height: 1.3;
+  margin: 0 0 0.55rem;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 
 .card-description {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.6rem;
   color: var(--text-muted);
-  font-size: 0.95rem;
-  /* Pushes the button to the bottom so cards align nicely across rows */
+  font-size: 0.94rem;
   flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
 }
 
 .card-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  align-self: flex-start;
-  padding: 0.6rem 1.1rem;
-  border-radius: 9px;
-  background-color: var(--accent);
+  gap: 0.45rem;
+  padding: 0.65rem 1.2rem;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
   color: #ffffff;
-  font-size: 0.925rem;
+  font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.15s ease;
+  box-shadow: 0 6px 18px var(--accent-glow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.card-button svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.18s ease;
 }
 
 .card-button:hover {
-  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 24px var(--accent-glow);
+}
+
+.card-button:hover svg {
+  transform: translate(2px, -2px);
 }
 
 .card-button:focus-visible,
+.theme-toggle:focus-visible,
+.brand-pill:focus-visible,
 .site-footer a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -185,7 +394,7 @@ main {
    Footer
    ========================================================================== */
 .site-footer {
-  margin-top: 3.5rem;
+  margin-top: 4rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
   color: var(--text-muted);
@@ -198,11 +407,28 @@ main {
 
 .site-footer a {
   color: var(--text);
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-hover);
+  padding-bottom: 1px;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .site-footer a:hover {
   color: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 1.25rem 1.15rem 2rem;
+  }
+
+  .top-nav {
+    margin-bottom: 2.25rem;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
 }
