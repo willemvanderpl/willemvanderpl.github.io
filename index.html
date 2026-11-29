@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Willem van der Pl — Web Apps</title>
+  <meta name="description" content="Personal hub for web apps and tools by Willem van der Pl." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <p class="eyebrow">connectenzo.nl</p>
+      <h1>Web Apps &amp; Tools</h1>
+      <p class="subtitle">
+        A collection of small, practical web apps built and hosted on GitHub Pages.
+      </p>
+    </header>
+
+    <main>
+      <section class="projects" aria-label="Projects">
+        <div class="project-grid">
+
+          <!-- Project Card: Route-Weather Planner -->
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Maps &amp; Weather</span>
+            </div>
+            <h2 class="card-title">Route-Weather Planner</h2>
+            <p class="card-description">
+              Plan a driving route and inspect the 7-day weather forecast along your journey.
+            </p>
+            <!--
+              Using a root-relative path (/reis_weer_app/) works on both
+              willemvanderpl.github.io/reis_weer_app/ and connectenzo.nl/reis_weer_app/.
+              rel="noopener noreferrer" prevents the new tab from accessing window.opener.
+            -->
+            <a
+              class="card-button"
+              href="/reis_weer_app/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open app <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <!--
+            ====================================================================
+            HOW TO ADD A NEW APP:
+            Copy the <article class="card"> block below, paste it above this
+            comment, and update the tag, title, description, and href.
+            ====================================================================
+
+          <article class="card">
+            <div class="card-top">
+              <span class="tag">Category</span>
+            </div>
+            <h2 class="card-title">App Name</h2>
+            <p class="card-description">
+              Short one- or two-sentence description of what this app does.
+            </p>
+            <a
+              class="card-button"
+              href="/your-repo-name/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open app <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          -->
+
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Built by <a href="https://github.com/willemvanderpl" target="_blank" rel="noopener noreferrer">willemvanderpl</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
